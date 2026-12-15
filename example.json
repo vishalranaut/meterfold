@@ -1,0 +1,23 @@
+{
+  "width": 10,
+  "tiers": [
+    {
+      "through": 5,
+      "rate": 3
+    },
+    {
+      "through": 100,
+      "rate": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "x",
+      "time": 2,
+      "units": 7
+    }
+  ],
+  "previous": {
+    "0": 15
+  }
+}
