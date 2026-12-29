@@ -45,4 +45,15 @@ class EngineTest {
             engine.evaluate(
                 new Engine.Input(10, tiers, List.of(new Engine.Usage("bad", 0, 101)), Map.of())));
   }
+
+  @Test
+  void restartTiersAtPeriodBoundaryAfterLateUsage() {
+    var tiers = List.of(new Engine.Tier(5, 3), new Engine.Tier(100, 2));
+    var usage = List.of(new Engine.Usage("new", 10, 3),
+        new Engine.Usage("old", 9, 4), new Engine.Usage("late", 1, 2));
+    var result = engine.evaluate(new Engine.Input(10, tiers, usage, Map.of(0L, 12L, 1L, 9L)));
+    assertEquals(26L, result.total());
+    assertEquals(Map.of(0L, 17L, 1L, 9L), result.amounts());
+    assertEquals(Map.of(0L, 5L), result.corrections());
+  }
 }
